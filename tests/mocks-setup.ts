@@ -81,7 +81,7 @@ const server = setupServer(...restHandlers);
 
 // Start server before all tests
 beforeAll(() => {
-	server.listen({ onUnhandledRequest: "bypass" });
+	server.listen({ onUnhandledFrame: "bypass" });
 });
 
 //  Close server after all tests
