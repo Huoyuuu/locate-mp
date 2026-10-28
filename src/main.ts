@@ -4,8 +4,8 @@ import type arcgisCoreViewpoint from "@arcgis/core/Viewpoint";
 import type { ClickEvent } from "@arcgis/core/views/input/types";
 import type MapView from "@arcgis/core/views/MapView";
 import type {
-    SceneViewGraphicHit,
-    ViewHitTestResult,
+	SceneViewGraphicHit,
+	ViewHitTestResult,
 } from "@arcgis/core/views/types";
 import "@wsdot/web-styles/css/wsdot-colors.css";
 import type { AnalyticsInstance } from "analytics";
@@ -17,8 +17,8 @@ import { callElcFromUrl } from "./elc/url";
 import { emitErrorEvent } from "./errorEvent";
 import type { HostEnvironment } from "./getHostEnvironment";
 import {
-    setupMPUrlParamsUpdate,
-    updateUrlSearchParams,
+	setupMPUrlParamsUpdate,
+	updateUrlSearchParams,
 } from "./history-api/url-search";
 import { createMilepostLineLayer } from "./layers/MilepostLayer/milepost-line-layer";
 import { createMilepostPointLayer } from "./layers/MilepostLayer/milepost-point-layer";
@@ -98,6 +98,8 @@ const arcgisMapElement = document.querySelector("arcgis-map");
 		arcgisMapElement.map = map;
 	}
 })();
+
+const accessControlLayer = await import("./layers/AccessControlLayer.ts").then(({accessControlLayer}) => accessControlLayer);
 
 arcgisMapElement?.addEventListener("arcgisViewReadyChange", (event) => {
 	/**
@@ -382,7 +384,13 @@ arcgisMapElement?.addEventListener("arcgisViewReadyChange", (event) => {
 			setupMPUrlParamsUpdate(view);
 		});
 
-		map?.addMany([mpGroupLayer, createParcelsGroupLayer()]);
+		
+
+		map?.addMany([
+			createParcelsGroupLayer(),
+			accessControlLayer,
+			mpGroupLayer,
+		]);
 
 		import("./widgets/ScreenshotButton").then(({ setupScreenshotButton }) => {
 			setupScreenshotButton(view);
