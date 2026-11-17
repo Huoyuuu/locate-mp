@@ -1,59 +1,30 @@
-/**
- * City.arcade
- */
-
 // The ArcGIS Online item ID for the City Limits service.
-var agolId = "bb7c67c334be494c88cf00ebb91fe51f";
+var agolId = "69fcb668dc8d49ea8010b6e33e42a13a";
+
 // The portal URL for that service.
 var p = Portal("https://wsdot.maps.arcgis.com");
 // The ID of the layer within that service.
-var layerId = 2;
+var layerId = 0;
 
-// Specify the fields that we are interested in.
-var fields = ["CityName", "LastUpdate"];
+// The name of the field that contains the city name
+var city_field = "CITY_DISSOLVE";
+// An array of fields to request from the service.
+var fields = [city_field];
 
-/* 
-It is more efficient to do all these operations in the same statement
-rather than storing each result in a variable.
-*/
-var cityFeatures = Intersects(
-  $feature,
-  FeatureSetByPortalItem(
-    p, agolId, 
-    layerId, 
-    fields, false
+// Retrieve the first city feature that intersects this point
+var f = First(
+  Distinct(
+    Intersects(
+      $feature,
+      FeatureSetByPortalItem(p, agolId, layerId, fields, false)
+    ),
+    fields
   )
 );
 
-var featureCount = Count(cityFeatures);
-Console("feature count", featureCount);
-
-if (featureCount == 0) {
-  return "Not within any city limits";
-}
-
-function formatFeature(cityFeature) {
-  var output = cityFeature.CityName;
-  if (!IsEmpty(cityFeature.LastUpdate)) {
-    output += `${TextFormatting.NewLine} as of ${Text(cityFeature.LastUpdate, "MMM D, Y")}`
-  }
-  return output;
-}
-
-var output = null;
-
-if (featureCount == 1) {
-  var cityFeature = First(cityFeatures);
-  output = formatFeature(cityFeature);
+// Return the name of that city if a feature was returned
+if (f != null) {
+  f[city_field]
 } else {
-
-  output = {}
-
-  for (var f in cityFeatures) {
-    var cityName = f.CityName;
-    var lastUpdate = IIf(!IsEmpty(f.LastUpdate), DateOnly(f.LastUpdate), f.LastUpdate);
-    output[cityName] = lastUpdate;
-  }
+  "Not within a city"
 }
-
-return output;
