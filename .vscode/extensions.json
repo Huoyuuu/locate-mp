@@ -5,7 +5,6 @@
 		"bierner.github-markdown-preview",
 		"github.vscode-pull-request-github",
 		"piotrpalarz.vscode-gitignore-generator",
-		"mhutchie.git-graph",
 		"donjayamanne.githistory",
 		"hashhar.gitattributes",
 		"github.remotehub",
@@ -15,6 +14,7 @@
 		"biomejs.biome",
 		"esri.arcgis-maps-sdk-js-snippets",
 		"oven.bun-vscode",
-		"typescriptteam.native-preview"
+		"typescriptteam.native-preview",
+		"neophack.git-graph-rs"
 	]
 }
